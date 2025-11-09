@@ -1,0 +1,32 @@
+-- 1st] ER modling and normalization --
+CREATE TABLE StudInfo(
+    roll_no NUMBER,
+    name VARCHAR2(20),
+    address VARCHAR2(50),
+    class VARCHAR2(20),
+    attendence NUMBER
+);
+
+INSERT INTO StudInfo VALUES (1, 'Mack', 'New York', 'T.E.', 50);
+INSERT INTO StudInfo VALUES (2, 'Jack', 'USA', 'T.E.', 40);
+INSERT INTO StudInfo VALUES (3, 'Arina', 'Egypt', 'T.E.', 80);
+INSERT INTO StudInfo VALUES (4, 'Maxxy', 'Thailand', 'T.E.', 60);
+INSERT INTO StudInfo VALUES (5, 'Wednesday', 'Europe', 'T.E.', 90);
+
+ALTER TABLE StudInfo ADD grade VARCHAR2(2);
+
+UPDATE StudInfo SET grade='A+' WHERE roll_no=5;
+
+CREATE VIEW data AS SELECT * FROM StudInfo;
+
+CREATE TABLE StudentInfo1 (
+    roll_no NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR2(10)
+);
+
+INSERT INTO StudentInfo1 (name) VALUES ('ABC');
+INSERT INTO StudentInfo1 (name) VALUES ('PQR');
+INSERT INTO StudentInfo1 (name) VALUES ('XYZ');
+INSERT INTO StudentInfo1 (name) VALUES ('MNO');
+
+SELECT * FROM StudentInfo1;
